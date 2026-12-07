@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#edf2f0">
   <title>Portal 360 | MRV&CO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,17 +32,18 @@
     .avatar { width:35px; height:35px; border-radius:50%; display:grid; place-items:center; background:var(--brand-background-opaque-01); color:var(--brand-primary-dark); font-weight:700; border:1px solid var(--border-default); }
     .profile-name { font-size:13px; font-weight:600; }
     main { max-width:1280px; padding:32px clamp(18px,4vw,58px) 60px; margin:0 auto; }
-    .hero { position:relative; min-height:218px; padding:32px 38px; overflow:hidden; border-radius:var(--radius-600,24px); background:linear-gradient(112deg,var(--brand-primary-dark),var(--brand-primary-pure)); display:flex; align-items:center; color:#fff; margin-bottom:23px; }
-    .hero::after { content:""; position:absolute; width:320px; height:320px; right:8%; top:-210px; border:1px solid #ffffff30; border-radius:50%; box-shadow:0 0 0 45px #ffffff0a,0 0 0 90px #ffffff08; }
+    .hero { position:relative; min-height:218px; padding:32px 38px; overflow:hidden; border:1px solid var(--border-default); border-radius:var(--radius-600,24px); background:var(--brand-background-opaque-05); box-shadow:none; display:flex; align-items:center; color:var(--text-active); margin-bottom:23px; }
+    .hero::after { content:""; position:absolute; width:260px; height:260px; right:-70px; top:-170px; border:1px solid var(--border-default); border-radius:50%; box-shadow:0 0 0 42px var(--brand-background-opaque-01),0 0 0 84px var(--brand-background-opaque-01); opacity:.55; }
     .hero-content { position:relative; z-index:1; max-width:620px; }
-    .eyebrow { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#d5f4e2; }
-    .hero h1 { font-size:clamp(28px,3vw,38px); letter-spacing:-1.1px; line-height:1.13; margin:12px 0 9px; font-weight:700; }
-    .hero p { margin:0; color:#ffffffd6; font-size:15px; line-height:1.55; }
-    .hero p strong { color:#fff; }
+    .eyebrow { display:flex; align-items:center; gap:8px; color:var(--brand-primary-dark); font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .hero h1 { font-size:clamp(28px,3vw,38px); letter-spacing:-1.1px; line-height:1.13; margin:12px 0 9px; font-weight:700; color:var(--text-primary); }
+    .hero p { margin:0; color:var(--text-secondary); font-size:15px; line-height:1.55; }
+    .hero p strong { color:var(--text-active); }
     .hero-bottom { display:flex; align-items:center; gap:16px; margin-top:21px; }
-    .hero-cta { min-height:40px; padding:0 16px; border:0; border-radius:var(--radius-300,12px); background:#fff; color:var(--brand-primary-dark); font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
-    .hero-cta:hover { background:#effaf3; }
-    .hero-note { display:flex; align-items:center; gap:6px; color:#e4f8eb; font-size:12px; }
+    .hero-cta { min-height:40px; padding:0 16px; border:1px solid var(--brand-primary-light); border-radius:var(--radius-300,12px); background:var(--brand-primary-pure); color:#fff; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
+    .hero-cta:hover { background:var(--brand-primary-dark); }
+    .hero-note { display:flex; align-items:center; gap:6px; color:var(--text-secondary); font-size:12px; }
+    .hero-note .icon { color:var(--brand-primary-pure); }
     .overview { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-bottom:25px; }
     .stat-card { min-height:116px; padding:20px; border:1px solid var(--border-default); border-radius:var(--radius-500,20px); background:var(--surface-raised); display:flex; align-items:center; gap:15px; cursor:pointer; transition:transform .18s,border-color .18s; }
     .stat-card:hover { transform:translateY(-2px); border-color:var(--brand-primary-light); }
@@ -171,16 +172,8 @@
     const toastText = document.getElementById('toastText');
     const modal = document.getElementById('createModal');
     let toastTimer;
-    function showToast(message) {
-      toastText.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-    document.querySelectorAll('[data-action]').forEach(element => element.addEventListener('click', () => {
-      showToast(element.dataset.action);
-      if (modal.classList.contains('open')) modal.classList.remove('open');
-    }));
+    function showToast(message) { toastText.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); }
+    document.querySelectorAll('[data-action]').forEach(element => element.addEventListener('click', () => { showToast(element.dataset.action); if (modal.classList.contains('open')) modal.classList.remove('open'); }));
     document.querySelectorAll('[data-open-modal]').forEach(element => element.addEventListener('click', () => modal.classList.add('open')));
     document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', event => { if (event.target === modal) modal.classList.remove('open'); });
