@@ -7,7 +7,7 @@ Página de apresentação do Design System da MRV&CO Produção, com os componen
 | Caminho | Conteúdo |
 | --- | --- |
 | `index.html` | Página autocontida (CSS e logo embutidos) |
-| `biblioteca.html` | Biblioteca com os 26 componentes |
+| `biblioteca.html` | Biblioteca com os 42 componentes |
 | `react.html` | Versão React dos componentes, interativa, com botão para copiar o código |
 | `css/tokens.css` | Tokens de cor (light e dark), espaçamento, raio, tamanhos, sombras e tipografia |
 | `css/bundle.css` | Estilos dos componentes (`ds-*`) |

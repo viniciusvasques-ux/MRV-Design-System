@@ -1,5 +1,11 @@
 # Histórico
 
+## 2026-12-09
+
+- 16 componentes trazidos do Design System do PMStudio e refeitos com as regras e cores da MRV&CO: Avatar, StatusChip, Tag, List, Calendar (Dados); TextArea, NumberField, DatePicker, FileUpload (Formulários); ViewSwitcher, Stepper, BottomNav (Navegação); Spinner, Skeleton, Badge, EmptyState (Feedback). Estilos em `css/bundle.css`, versões React em `react/src/components` (Data, Calendar, Forms2, Feedback2, Navigation2) e seção "Novos" na demonstração.
+- Não trazidos: Card, Modal, Drawer, NavBar e Grid (já existem), e os componentes de domínio do PMStudio (OKR, alavanca, roadmap, saúde).
+- Medidas dos novos componentes são propostas, sem mockup da MRV&CO; cada guia lista os pontos a confirmar.
+
 ## 2026-11-19
 
 - Nova pasta `react/`: componentes React do DS (26 componentes, incluindo Grid como `PageGrid`), com tipos, `styles.css` gerado a partir de `css/`, README e página de demonstração.
